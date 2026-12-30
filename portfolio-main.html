@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width-device-width, initial-scale=1.0">
+<title>My Personal Portfolio | Ana Soriano</title>
+<!--Bootstrap CSS-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--Bootstrap Icons-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+    :root{
+          --lavender:#c9b6f0;
+            --light-purple:#eee7ff;
+            --baby-blue:#dceeff;
+            --pink:#f9dce8;
+            --dark-purple:#70569e;
+            --text:#514765;
+            --white:#ffffff;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#fcfaff;
+            color:var(--text);
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            background:rgba(255,255,255,0.95);
+            box-shadow:0 3px 15px rgba(100,70,140,0.08);
+            padding:15px 0;
+        }
+
+        .navbar-brand{
+            color:var(--dark-purple);
+            font-weight:800;
+            font-size:23px;
+        }
+
+        .nav-link{
+            color:var(--text);
+            font-weight:600;
+            margin:0 7px;
+            transition:0.3s;
+        }
+
+        .nav-link:hover{
+            color:#a17bd5;
+        }
+
+        /* GENERAL */
+        section{
+            padding:85px 0;
+            scroll-margin-top:75px;
+        }
+
+        .section-title{
+            color:var(--dark-purple);
+            font-weight:800;
+            text-align:center;
+            margin-bottom:12px;
+        }
+
+        .section-subtitle{
+            text-align:center;
+            color:#887c9c;
+            margin-bottom:40px;
+        }
+
+        .btn-purple{
+            background:var(--dark-purple);
+            color:white;
+            border-radius:30px;
+            padding:11px 25px;
+            font-weight:600;
+            border:none;
+        }
+
+        .btn-purple:hover{
+            background:#57417e;
+            color:white;
+        }
+
+        .btn-outline-purple{
+            border:2px solid var(--dark-purple);
+            color:var(--dark-purple);
+            border-radius:30px;
+            padding:10px 24px;
+            font-weight:600;
+        }
+
+        .btn-outline-purple:hover{
+            background:var(--dark-purple);
+            color:white;
+        }
+
+        /* TOP BANNER */
+        .banner{
+            background:linear-gradient(120deg,#e9ddff,#dceeff,#fce3ed);
+            padding:35px 0;
+            text-align:center;
+        }
+
+        .banner h2{
+            font-size:25px;
+            font-weight:800;
+            color:var(--dark-purple);
+        }
+
+        .banner p{
+            margin:0;
+            color:#76698a;
+        }
+
+        /*HOME */
+        .home{
+            min-height:85vh;
+            display:flex;
+            align-items:center;
+            background:linear-gradient(135deg,#f5efff,#e8f4ff,#fff0f5);
+        }
+
+        .home h1{
+            font-size:clamp(38px,5vw,60px);
+            font-weight:800;
+            color:var(--dark-purple);
+        }
+
+        .home h3{
+            color:#9275bb;
+            font-weight:600;
+        }
+
+        .home p{
+            font-size:17px;
+            line-height:1.8;
+            color:#756b84;
+        }
+
+        .profile-img{
+            width:300px;
+            height:300px;
+            border-radius:50%;
+            object-fit:cover;
+            border:9px solid white;
+            box-shadow:0 10px 35px rgba(112,86,158,0.2);
+        }
+
+        .social-icons a{
+            display:inline-flex;
+            justify-content:center;
+            align-items:center;
+            width:42px;
+            height:42px;
+            border-radius:50%;
+            background:white;
+            color:var(--dark-purple);
+            font-size:20px;
+            margin:15px 8px 15px 0;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .social-icons a:hover{
+            background:var(--dark-purple);
+            color:white;
+            transform:translateY(-4px);
+        }
+
+        /* ABOUT */
+        .about-box{
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0 5px 25px rgba(112,86,158,0.08);
+            line-height:1.9;
+        }
+
+        .about-highlight{
+            color:var(--dark-purple);
+            font-weight:700;
+        }
+
+        /* SKILLS */
+        .skill-card{
+            background:white;
+            padding:25px;
+            border-radius:18px;
+            text-align:center;
+            height:100%;
+            box-shadow:0 5px 20px rgba(112,86,158,0.08);
+            transition:0.3s;
+        }
+
+        .skill-card:hover{
+            transform:translateY(-7px);
+        }
+
+        .skill-card i{
+            font-size:35px;
+            color:#987bc2;
+            margin-bottom:12px;
+        }
+
+        .skill-card h5{
+            font-weight:700;
+            color:var(--dark-purple);
+        }
+
+        /* EDUCATION */
+        .education-card{
+            background:white;
+            padding:25px;
+            border-left:5px solid var(--lavender);
+            border-radius:12px;
+          box-shadow:0 5px 20px rgba(112,86,158,0.07);
+            height:100%;
+
+        /* RESUME */
+        .resume-section{
+            background:linear-gradient(120deg,#eee7ff,#e2f2ff);
+        }
+        .resume-card{
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            max-width:700px;
+            margin:auto;
+            box-shadow:0 5px 25px rgba(112,86,158,0.1);
+        }
+        .resume-card i{
+            font-size:65px;
+            color:#a17bd5;
+        }
+        /* HOBBIES */
+        .hobby-card{
+            background:white;
+            padding:25px;
+            text-align:center;
+            border-radius:18px;
+            height:100%;
+            box-shadow:0 5px 20px rgba(112,86,158,0.08);
+        }
+        .hobby-card i{
+            font-size:35px;
+            color:#a17bd5;
+            margin-bottom:12px;
+        }
+        /* GOALS */
+        .goals-box{
+            background:linear-gradient(120deg,#f9e7f0,#e9e1ff);
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+        }
+        /* CONTACT */
+        .contact-card{
+            background:white;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 5px 20px rgba(112,86,158,0.08);
+            height:100%;
+            text-align:center;
+        }
+        .contact-card i{
+            font-size:30px;
+            color:#987bc2;
+        }
+        .contact-card h5{
+            color:var(--dark-purple);
+            font-weight:700;
+            margin-top:12px;
+        }
+        /* FOOTER */
+        footer{
+            background:#70569e;
+            color:white;
+            text-align:center;
+            padding:25px 10px;
+        }
+        footer p{
+            margin:5px;
+        }
+        /* RESPONSIVE */
+        @media(max-width:768px){
+            .home{
+                text-align:center;
+                padding:60px 0;
+            }
+            .profile-img{
+                width:230px;
+                height:230px;
+                margin-top:35px;
+            }
+            section{
+                padding:65px 0;
+            }
+            .about-box,.resume-card,.goals-box{
+                padding:25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--NAVIGATION-->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Ana's Portfolio♡ </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+               <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- TOP BANNER -->
+<div class="banner">
+    <div class="container">
+        <h2>Welcome to My Personal Portfolio ♡</h2>
+        <p>A little introduction about me, my journey, and my dreams.</p>
+    </div>
+</div>
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- INTRODUCTION -->
+            <div class="col-md-7">
+                <h3>Hello, I'm</h3>
+                <h1>Ma. Ana Almirez Soriano</h1>
+                <h3>BS Computer Science Student</h3>
+
+                <p class="mt-3">
+                    Welcome to my personal portfolio! I am a student who is
+                    continuously learning, exploring technology, and improving
+                    my skills. This website showcases my background, experiences, and goals.
+                </p>
+
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/AnaAlmirezSoriano" target="_blank">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="mailto:sorianomaaana23@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+<!--PROFILE PICTURE-->
+         <img src="c:\Users\Bogs\Pictures\id-pic.jpg"
+     alt="My Profile Picture"
+     class="profile-img">
+        </div>
+    </div>
+</section>
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">Get to know more about me ♡</p>
+
+        <div class="about-box">
+            <p>
+                Hello! My name is <span class="about-highlight">Ma. Ana Almirez Soriano</span>.
+                I am a 3rd Year Bachelor of Science in Computer Science student.
+                I enjoy learning new things, discovering creative ideas, and
+                exploring how technology can make everyday life easier.
+            </p>
+ <p>
+                As a Computer Science student, I am continuously developing my
+                knowledge in programming, web development, and computer
+                technologies. I believe that every challenge and experience
+                is an opportunity to learn and grow.
+            </p>
+
+            <p class="mb-0">
+                My goal is to improve my skills, gain more experience, and
+                become a successful professional in the field of technology.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:#f5f0ff;">
+    <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <p class="section-subtitle">Things I am learning and developing</p>
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="skill-card">
+                        <i class="bi bi-filetype-html"></i>
+                        <h5>HTML</h5>
+                        <p class="small"> Creating website structures.</p>      
+                        </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-filetype-css"></i>
+                    <h5>CSS</h5>
+                    <p class="small">Designing and styling webpages.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-bootstrap"></i>
+                    <h5>Bootstrap</h5>
+                    <p class="small">Building responsive websites.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-code-slash"></i>
+                    <h5>Programming</h5>
+                    <p class="small">Learning programming concepts.</p>
+                </div>
+            </div>
+                    <div class="col-6 col-md-3">
+                        <div class="skill-card">
+                            <i class="bi bi-github"></i>
+                            <h5>Github</h5>
+                            <p class="small">Managing school code projects.</p>
+                    </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="skill-card">
+                            <i class="bi bi-pallete"></i>
+                            <h5>Creativity</h5>
+                            <p class="small">Designing creative ideas.</p>
+                            </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="skill-card">
+                            <i class="bi bi-people"></i>
+                            <h5>Teamwork</h5>
+                            <p class="small">Working with other people.</p>
+                            </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="skill-card">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <h5>Problem Solving</h5>
+                                    <p class="small">Finding solutions to challenges.</p>
+
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                            </section>
+                            <!--EDUCATION-->
+                            <section id="education">
+                            <div class="container">
+                                <h2 class="section-title">My Education</h2>
+                                <p class="section-subtitle">My academic journey</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="education-card">
+                                            <i class="bi bi-mortarboard-fill fs-2 text-secondary"></i>
+                        <h5 class="mt-3">College</h5>
+                                            <p class="mb-1">Bachelor of science in computer science</p>
+                                            <p class="mb-1">3rd Year College</p>
+                                            <small>Currently Studying at Bernardo College</small>
+                                            </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="education-card">
+                                                    <i class="bi bi-book-half fs-2 text-secondary"></i>
+                                                    <h5 class="mt-3">Senior High School</h5>
+                                                    <h5 class="mt-1">South East Asia Institute of Trade and Technology(SEAITT)</h5>
+                                                    </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="education-card">
+                                                            <i class="bi bi-book-half fs-2 text-secondary"></i>
+                                                            <h5 class="mt-3">Junior High School</h5>
+                                                            <h5 class="mt-1">Talon Village National High School</h5>
+                                                            </div>
+                                                            </div>
+                                                             <div class="col-md-6">
+                                                        <div class="education-card">
+                                                            <i class="bi bi-book-half fs-2 text-secondary"></i>
+                                                            <h5 class="mt-3">Elementary</h5>
+                                                            <h5 class="mt-1">Almanza Elementary School</h5>
+                                                            </div>
+                                                        </div>
+                                                        </div>
+                                                        </div>
+                                                        </section>
+    ```html
+<!-- RESUME -->
+<section class="resume-section" id="resume">
+    <div class="container">
+        <h2 class="section-title">My Resume</h2>
+        <p class="section-subtitle">
+            Get to know more about my educational background, skills, and qualifications.
+        </p>
+
+        <div class="resume-card text-center">
+            <i class="bi bi-file-earmark-pdf-fill resume-icon"></i>
+
+            <h3 class="mt-3">My Resume</h3>
+
+            <div class="mt-4">
+                <a href="../school pdf l(resume,lessons)/RESUME.pdf"
+   target="_blank"
+   class="btn btn-purple">
+    <i class="bi bi-eye"></i> View Resume
+</a>
+
+<a href="../school pdf l(resume,lessons)/RESUME.pdf"
+   download="Ana_Soriano_Resume.pdf"
+   class="btn btn-outline-purple">
+    <i class="bi bi-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+```
+
+<!-- HOBBIES -->
+<section id="hobbies">
+    <div class="container">
+        <h2 class="section-title">My Interests & Hobbies</h2>
+        <p class="section-subtitle">Things I enjoy doing in my free time</p>
+
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="hobby-card">
+                    <i class="bi bi-music-note-beamed"></i>
+                    <h5>Music</h5>
+                    <p class="small">Listening to my favorite songs.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="hobby-card">
+                    <i class="bi bi-camera-fill"></i>
+                    <h5>Photography</h5>
+                    <p class="small">Capturing special moments.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="hobby-card">
+                    <i class="bi bi-laptop"></i>
+                    <h5>Technology</h5>
+                    <p class="small">Exploring new technologies.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="hobby-card">
+                    <i class="bi bi-heart-fill"></i>
+                    <h5>K-Pop</h5>
+                    <p class="small">Enjoying music and fan activities.</p>
+                </div>
+            </div>
+             <div class="col-6 col-md-3">
+                <div class="hobby-card">
+                    <i class="bi bi-laptop"></i>
+                    <h5>Concerts & Fanmeets</h5>
+                    <p class="small">I love attending concerts and fanmeets, meeting fellow fans, and creating unforgettable memories with my favorite artists.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- GOALS -->
+<section style="background:#f5f0ff;" id="goals">
+    <div class="container">
+        <div class="goals-box">
+            <h2 class="section-title">My Goals & Dreams</h2>
+
+            <p class="mt-3">
+                My goal is to successfully finish my studies, improve my
+                programming and technical skills, and gain real-world
+                experience in the IT industry.
+            </p>
+
+            <p>
+                I want to become a confident and successful professional
+                who continues learning, growing, and creating meaningful
+                things through technology.
+            </p>
+
+            <h5 class="mt-4" style="color:#70569e;">
+                "Little by little, progress is still progress." ♡
+            </h5>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-subtitle">Let's connect!</p>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="bi bi-envelope-fill"></i>
+                    <h5>Email</h5>
+                    <p>sorianomaaana23@gmail.com</p>
+                    <a href="mailto:sorianomaaana23@gmail.com" class="btn btn-outline-purple">
+                        Send Email
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="bi bi-facebook"></i>
+                    <h5>Facebook</h5>
+                    <p>Ana Almirez Soriano.</p>
+                    <a href="https://www.facebook.com/AnaAlmirezSoriano" class="btn btn-outline-purple" target="_blank">
+                        Visit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer>
+    <p><strong>Ma. Ana A. Soriano</strong></p>
+    <p>3rd Year BS Computer Science Student</p>
+    <p>Made using HTML, CSS, and Bootstrap</p>
+    <p class="small mt-3">&copy; 2026 My Personal Portfolio. All Rights Reserved.</p>
+</footer>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
